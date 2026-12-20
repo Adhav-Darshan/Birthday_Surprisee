@@ -643,7 +643,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // 1. Scale 16:9 Stage on desktop/landscape; switch to full-screen vertical layout on mobile
   const stageEl = document.getElementById("stage");
   function isMobileViewport() {
-    return window.innerWidth <= 760 || (window.innerWidth <= 920 && window.innerHeight > window.innerWidth);
+    return window.innerWidth <= 760 || (window.innerWidth <= 960 && window.innerHeight > window.innerWidth);
   }
   function fitStage() {
     const mobile = isMobileViewport();
