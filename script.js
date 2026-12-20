@@ -785,7 +785,7 @@ document.addEventListener("DOMContentLoaded", () => {
       p.setAttribute("aria-hidden", String(!active));
     });
     if (document.body.classList.contains("is-mobile")) {
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      window.scrollTo(0, 0);
     }
   }
 
