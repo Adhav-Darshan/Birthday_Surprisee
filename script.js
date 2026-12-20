@@ -652,11 +652,12 @@ document.addEventListener("DOMContentLoaded", () => {
       stageEl.style.transform = "none";
     } else {
       const scale = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
-      stageEl.style.transform = `scale(${scale})`;
+      stageEl.style.transform = `translate(-50%, -50%) scale(${scale})`;
     }
   }
   fitStage();
   window.addEventListener("resize", fitStage);
+  window.addEventListener("orientationchange", fitStage);
 
   // 2. Attach SVG data-URI fallbacks to all static placeholder <img> tags
   document.querySelectorAll("img[data-fallback]").forEach((imgEl) => {

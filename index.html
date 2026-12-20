@@ -19,10 +19,15 @@
     defer
   ></script>
 
-  <link rel="stylesheet" href="styles.css?v=20" />
-  <script src="script.js?v=20" defer></script>
+  <link rel="stylesheet" href="styles.css?v=21" />
+  <script src="script.js?v=21" defer></script>
 </head>
 <body>
+  <script>
+    if (window.innerWidth <= 760 || (window.innerWidth <= 920 && window.innerHeight > window.innerWidth)) {
+      document.body.classList.add("is-mobile");
+    }
+  </script>
   <!-- Hidden Background Audio (starts directly at 0:11) -->
   <audio id="bg-music" autoplay loop preload="auto" src="assets/love-me-thoda-aur.mp3.mpeg#t=11"></audio>
 

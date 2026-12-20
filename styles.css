@@ -44,20 +44,21 @@ button {
 
 /* Centered 16:9 Stage Wrapper */
 .viewport-wrapper {
+  position: relative;
   width: 100vw;
   height: 100vh;
-  display: grid;
-  place-items: center;
   overflow: hidden;
 }
 
 .stage-16x9 {
-  position: relative;
+  position: absolute;
+  left: 50%;
+  top: 50%;
   width: 1280px;
   height: 720px;
-  flex-shrink: 0;
   overflow: hidden;
   transform-origin: center center;
+  transform: translate(-50%, -50%);
   background-color: var(--paper-cream);
   background-image: radial-gradient(var(--dot-blue) 4px, transparent 4px);
   background-size: 34px 34px;
@@ -1689,6 +1690,7 @@ body.is-mobile {
 
 body.is-mobile .viewport-wrapper {
   display: block;
+  position: relative;
   width: 100%;
   height: auto;
   min-height: 100dvh;
@@ -1696,6 +1698,10 @@ body.is-mobile .viewport-wrapper {
 }
 
 body.is-mobile .stage-16x9 {
+  position: relative;
+  left: auto;
+  top: auto;
+  transform: none;
   width: 100%;
   max-width: 100%;
   height: auto;
@@ -1708,6 +1714,7 @@ body.is-mobile .page {
   position: relative;
   inset: auto;
   width: 100%;
+  transform: none;
 }
 
 body.is-mobile .page.page-active {
@@ -1715,8 +1722,19 @@ body.is-mobile .page.page-active {
   flex-direction: column;
   align-items: center;
   min-height: 100dvh;
-  padding: 64px 16px 46px;
+  padding: 64px 14px 46px;
   gap: 14px;
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-active .stagger-pop,
+  .page-active .stagger-fade {
+    opacity: 1 !important;
+    animation: none !important;
+  }
 }
 
 body.is-mobile .back-prev-btn,
@@ -1770,9 +1788,9 @@ body.is-mobile .p1-photo-cluster {
   position: relative;
   left: auto;
   top: auto;
-  width: min(255px, 72vw);
-  height: min(275px, 78vw);
-  margin-top: 8px;
+  width: min(245px, 68vw);
+  height: min(265px, 74vw);
+  margin-top: 22px;
 }
 
 body.is-mobile .p1-star-tl { width: 46px; height: 46px; left: -16px; top: -16px; }
@@ -1787,26 +1805,30 @@ body.is-mobile .p1-title-block {
   top: auto;
   width: 100%;
   gap: 10px;
-  margin-top: 8px;
+  margin-top: 10px;
+}
+
+body.is-mobile .ransom-row {
+  gap: 5px;
 }
 
 body.is-mobile .ransom-tile {
-  min-width: 34px;
-  height: 42px;
-  font-size: 25px;
-  padding: 2px 6px;
+  min-width: 28px;
+  height: 38px;
+  font-size: 22px;
+  padding: 2px 5px;
 }
 
 body.is-mobile .ransom-tile.v1,
 body.is-mobile .ransom-tile.v3 {
-  font-size: 27px;
+  font-size: 24px;
 }
 
 body.is-mobile .p1-my-boy .ransom-tile,
 body.is-mobile .p1-bday-badge .ransom-tile {
-  min-width: 22px;
-  height: 27px;
-  font-size: 16px;
+  min-width: 20px;
+  height: 26px;
+  font-size: 15px;
   padding: 1px 5px;
 }
 
@@ -1827,17 +1849,17 @@ body.is-mobile .p1-raccoon {
   right: auto;
   bottom: auto;
   align-self: flex-end;
-  width: 108px;
-  margin-top: -8px;
+  width: 102px;
+  margin-top: 2px;
 }
 
 /* Mobile Page 2 */
-body.is-mobile .p2-garland-left { left: 4px; top: -6px; width: 84px; }
-body.is-mobile .p2-garland-right { right: 4px; top: -6px; width: 84px; }
-body.is-mobile .p2-disco-l { left: 8px; top: 58px; width: 52px; }
-body.is-mobile .p2-disco-r { right: 8px; top: 58px; width: 52px; }
-body.is-mobile .p2-balloons-l { left: 4px; top: 205px; width: 66px; }
-body.is-mobile .p2-balloons-r { right: 4px; top: 205px; width: 66px; }
+body.is-mobile .p2-garland-left { left: 4px; top: -6px; width: 74px; }
+body.is-mobile .p2-garland-right { right: 4px; top: -6px; width: 74px; }
+body.is-mobile .p2-disco-l { left: 6px; top: 52px; width: 44px; }
+body.is-mobile .p2-disco-r { right: 6px; top: 52px; width: 44px; }
+body.is-mobile .p2-balloons-l,
+body.is-mobile .p2-balloons-r,
 body.is-mobile .p2-star-1,
 body.is-mobile .p2-star-2,
 body.is-mobile .p2-star-3,
@@ -1941,8 +1963,8 @@ body.is-mobile .p2-dog-r3 {
 }
 
 /* Mobile Page 3 */
-body.is-mobile .p3-disco-left { left: 8px; top: 48px; width: 68px; }
-body.is-mobile .p3-disco-right { right: 8px; top: 48px; width: 68px; }
+body.is-mobile .p3-disco-left { left: 6px; top: 44px; width: 52px; }
+body.is-mobile .p3-disco-right { right: 6px; top: 44px; width: 52px; }
 body.is-mobile .p3-streamer-l,
 body.is-mobile .p3-streamer-r,
 body.is-mobile .p3-star-l,
@@ -2002,7 +2024,7 @@ body.is-mobile .p3-wish-card {
   right: auto;
   top: auto;
   width: 100%;
-  max-width: 360px;
+  max-width: 310px;
   padding: 20px 18px 18px;
   order: 5;
 }
@@ -2067,7 +2089,7 @@ body.is-mobile .g1-sparkle-2 {
   display: none;
 }
 
-body.is-mobile .g1-disco { right: 8px; top: 8px; width: 64px; }
+body.is-mobile .g1-disco { right: 8px; top: 10px; width: 52px; }
 body.is-mobile .g1-xoxo-tag { position: relative; left: auto; top: auto; font-size: 18px; }
 
 body.is-mobile .g1-letter-wrap {
@@ -2090,9 +2112,9 @@ body.is-mobile .serif-letter-body {
 }
 
 body.is-mobile .g1-note-dog {
-  right: -4px;
-  bottom: -14px;
-  width: 72px;
+  right: 4px;
+  bottom: -10px;
+  width: 64px;
 }
 
 body.is-mobile .g1-polaroids {
