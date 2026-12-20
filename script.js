@@ -640,22 +640,35 @@ function renderRansomWord(container, text) {
    APP INITIALIZATION
    ========================================================================= */
 document.addEventListener("DOMContentLoaded", () => {
-  // 1. Scale 16:9 Stage on desktop/landscape; switch to full-screen vertical layout on mobile/tablet portrait & phone landscape
+  // 1. Scale 16:9 Stage on desktop/tablet-landscape; keep responsive layout on phones (portrait & tilted landscape) and portrait tablets
   const wrapperEl = document.getElementById("viewport-wrapper");
   const stageEl = document.getElementById("stage");
   function isMobileViewport() {
     const w = window.innerWidth;
     const h = window.innerHeight;
-    return w <= 760 || h <= 520 || (w <= 960 && h > w);
+    const coarse = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+    return w <= 760 || h <= 560 || (w <= 960 && h > w) || (coarse && Math.min(w, h) <= 560);
   }
   function fitStage() {
     const mobile = isMobileViewport();
     document.body.classList.toggle("is-mobile", mobile);
     if (mobile) {
+      wrapperEl.style.height = "";
       stageEl.style.transform = "none";
     } else {
-      const vw = wrapperEl.clientWidth || window.innerWidth;
-      const vh = wrapperEl.clientHeight || window.innerHeight;
+      window.scrollTo(0, 0);
+      const vv = window.visualViewport;
+      const vw = Math.min(
+        window.innerWidth,
+        document.documentElement.clientWidth || Infinity,
+        vv ? vv.width : Infinity
+      );
+      const vh = Math.min(
+        window.innerHeight,
+        document.documentElement.clientHeight || Infinity,
+        vv ? vv.height : Infinity
+      );
+      wrapperEl.style.height = `${vh}px`;
       const scale = Math.min(vw / 1280, vh / 720);
       stageEl.style.transform = `translate(-50%, -50%) scale(${scale})`;
     }
@@ -665,6 +678,7 @@ document.addEventListener("DOMContentLoaded", () => {
   window.addEventListener("orientationchange", () => {
     fitStage();
     setTimeout(fitStage, 120);
+    setTimeout(fitStage, 320);
   });
   if (window.visualViewport) {
     window.visualViewport.addEventListener("resize", fitStage);
