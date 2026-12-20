@@ -640,10 +640,13 @@ function renderRansomWord(container, text) {
    APP INITIALIZATION
    ========================================================================= */
 document.addEventListener("DOMContentLoaded", () => {
-  // 1. Scale 16:9 Stage on desktop/landscape; switch to full-screen vertical layout on mobile
+  // 1. Scale 16:9 Stage on desktop/landscape; switch to full-screen vertical layout on mobile/tablet portrait & phone landscape
+  const wrapperEl = document.getElementById("viewport-wrapper");
   const stageEl = document.getElementById("stage");
   function isMobileViewport() {
-    return window.innerWidth <= 760 || (window.innerWidth <= 960 && window.innerHeight > window.innerWidth);
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    return w <= 760 || h <= 520 || (w <= 960 && h > w);
   }
   function fitStage() {
     const mobile = isMobileViewport();
@@ -651,13 +654,21 @@ document.addEventListener("DOMContentLoaded", () => {
     if (mobile) {
       stageEl.style.transform = "none";
     } else {
-      const scale = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+      const vw = wrapperEl.clientWidth || window.innerWidth;
+      const vh = wrapperEl.clientHeight || window.innerHeight;
+      const scale = Math.min(vw / 1280, vh / 720);
       stageEl.style.transform = `translate(-50%, -50%) scale(${scale})`;
     }
   }
   fitStage();
   window.addEventListener("resize", fitStage);
-  window.addEventListener("orientationchange", fitStage);
+  window.addEventListener("orientationchange", () => {
+    fitStage();
+    setTimeout(fitStage, 120);
+  });
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener("resize", fitStage);
+  }
 
   // 2. Attach SVG data-URI fallbacks to all static placeholder <img> tags
   document.querySelectorAll("img[data-fallback]").forEach((imgEl) => {
