@@ -35,6 +35,7 @@ body {
 button {
   font-family: inherit;
   cursor: pointer;
+  touch-action: manipulation;
 }
 
 .hidden {
@@ -1673,3 +1674,562 @@ button {
   font-weight: 700;
   color: var(--ink-black);
 }
+
+/* =========================================================================
+   MOBILE RESPONSIVE VERTICAL SCRAPBOOK LAYOUT (body.is-mobile)
+   ========================================================================= */
+
+html:has(body.is-mobile),
+body.is-mobile {
+  overflow-y: auto;
+  overflow-x: hidden;
+  height: auto;
+  min-height: 100dvh;
+}
+
+body.is-mobile .viewport-wrapper {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 100dvh;
+  overflow: visible;
+}
+
+body.is-mobile .stage-16x9 {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  min-height: 100dvh;
+  overflow: hidden;
+}
+
+body.is-mobile .page {
+  display: none;
+  position: relative;
+  inset: auto;
+  width: 100%;
+}
+
+body.is-mobile .page.page-active {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100dvh;
+  padding: 64px 16px 46px;
+  gap: 14px;
+}
+
+body.is-mobile .back-prev-btn,
+body.is-mobile .back-to-gifts-btn {
+  left: 14px;
+  top: 14px;
+  padding: 7px 16px;
+  font-size: 14px;
+}
+
+body.is-mobile .gingham-tl-small {
+  width: 125px;
+  height: 105px;
+  left: -48px;
+  top: -42px;
+}
+
+body.is-mobile .gingham-br-cover {
+  width: 165px;
+  height: 135px;
+  right: -55px;
+  bottom: -48px;
+}
+
+body.is-mobile .top-hb-garland,
+body.is-mobile .p3-bunting,
+body.is-mobile .g1-bunting-top,
+body.is-mobile .g3-bunting-top {
+  position: relative;
+  left: auto;
+  right: auto;
+  top: auto;
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  order: -1;
+}
+
+/* Mobile Page 1 */
+body.is-mobile #page-1.page-active {
+  justify-content: center;
+  padding-top: 56px;
+}
+
+body.is-mobile .p1-garland-left { left: 6px; top: -6px; width: 92px; }
+body.is-mobile .p1-garland-right { left: auto; right: 6px; top: -6px; width: 92px; }
+body.is-mobile .p1-balloons-tr { right: 6px; top: 76px; width: 62px; }
+body.is-mobile .p1-streamer-bl { left: 8px; bottom: 12px; width: 90px; }
+
+body.is-mobile .p1-photo-cluster {
+  position: relative;
+  left: auto;
+  top: auto;
+  width: min(255px, 72vw);
+  height: min(275px, 78vw);
+  margin-top: 8px;
+}
+
+body.is-mobile .p1-star-tl { width: 46px; height: 46px; left: -16px; top: -16px; }
+body.is-mobile .p1-star-bl { width: 34px; left: -12px; bottom: 8px; }
+body.is-mobile .p1-washi-tl { left: 72px; width: 92px; height: 20px; }
+body.is-mobile .p1-my-boy { right: -12px; top: -16px; }
+body.is-mobile .p1-bday-badge { right: -6px; bottom: -14px; }
+
+body.is-mobile .p1-title-block {
+  position: relative;
+  left: auto;
+  top: auto;
+  width: 100%;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+body.is-mobile .ransom-tile {
+  min-width: 34px;
+  height: 42px;
+  font-size: 25px;
+  padding: 2px 6px;
+}
+
+body.is-mobile .ransom-tile.v1,
+body.is-mobile .ransom-tile.v3 {
+  font-size: 27px;
+}
+
+body.is-mobile .p1-my-boy .ransom-tile,
+body.is-mobile .p1-bday-badge .ransom-tile {
+  min-width: 22px;
+  height: 27px;
+  font-size: 16px;
+  padding: 1px 5px;
+}
+
+body.is-mobile .p1-corner-star-orange { width: 30px; right: 12px; top: -14px; }
+body.is-mobile .p1-corner-star-blue { width: 28px; left: 12px; bottom: -14px; }
+
+body.is-mobile .p1-prompt {
+  position: relative;
+  left: auto;
+  right: auto;
+  top: auto;
+  font-size: 20px;
+  margin: 10px auto 0;
+}
+
+body.is-mobile .p1-raccoon {
+  position: relative;
+  right: auto;
+  bottom: auto;
+  align-self: flex-end;
+  width: 108px;
+  margin-top: -8px;
+}
+
+/* Mobile Page 2 */
+body.is-mobile .p2-garland-left { left: 4px; top: -6px; width: 84px; }
+body.is-mobile .p2-garland-right { right: 4px; top: -6px; width: 84px; }
+body.is-mobile .p2-disco-l { left: 8px; top: 58px; width: 52px; }
+body.is-mobile .p2-disco-r { right: 8px; top: 58px; width: 52px; }
+body.is-mobile .p2-balloons-l { left: 4px; top: 205px; width: 66px; }
+body.is-mobile .p2-balloons-r { right: 4px; top: 205px; width: 66px; }
+body.is-mobile .p2-star-1,
+body.is-mobile .p2-star-2,
+body.is-mobile .p2-star-3,
+body.is-mobile .p2-star-4,
+body.is-mobile .p2-bow-l,
+body.is-mobile .p2-bow-r,
+body.is-mobile .p2-streamer-l,
+body.is-mobile .p2-streamer-r {
+  display: none;
+}
+
+body.is-mobile .p2-header {
+  position: relative;
+  left: auto;
+  right: auto;
+  top: auto;
+  font-size: clamp(28px, 7.6vw, 38px);
+}
+
+body.is-mobile .p2-top-wish {
+  position: relative;
+  left: auto;
+  top: auto;
+  width: 100%;
+  max-width: 360px;
+  font-size: 15.5px;
+  padding: 7px 14px;
+}
+
+body.is-mobile .p2-cake-btn {
+  position: relative;
+  left: auto;
+  top: auto;
+  width: 265px;
+  height: 250px;
+  margin: 2px auto;
+}
+
+body.is-mobile .p2-candles-overlay {
+  left: 52px;
+  right: 52px;
+  top: 5px;
+  height: 68px;
+}
+
+body.is-mobile .css-candle {
+  width: 8px;
+  height: 40px;
+}
+
+body.is-mobile .p2-cake-banner {
+  left: 34px;
+  right: 34px;
+  bottom: 46px;
+  font-size: 17px;
+  padding: 5px 10px;
+}
+
+body.is-mobile .p2-instruction {
+  position: relative;
+  left: auto;
+  right: auto;
+  bottom: auto;
+  font-size: 22px;
+}
+
+body.is-mobile .p2-next-btn {
+  position: relative;
+  left: auto;
+  bottom: auto;
+  width: auto;
+  min-width: 150px;
+}
+
+body.is-mobile .p2-dogs-group {
+  position: relative;
+  inset: auto;
+  display: none;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  order: 5;
+}
+
+body.is-mobile .p2-dogs-group.visible {
+  display: flex;
+}
+
+body.is-mobile .p2-dog {
+  position: relative;
+  left: auto;
+  right: auto;
+  bottom: auto;
+  width: 70px;
+}
+
+body.is-mobile .p2-dog-l3,
+body.is-mobile .p2-dog-r3 {
+  display: none;
+}
+
+/* Mobile Page 3 */
+body.is-mobile .p3-disco-left { left: 8px; top: 48px; width: 68px; }
+body.is-mobile .p3-disco-right { right: 8px; top: 48px; width: 68px; }
+body.is-mobile .p3-streamer-l,
+body.is-mobile .p3-streamer-r,
+body.is-mobile .p3-star-l,
+body.is-mobile .p3-star-r,
+body.is-mobile .p3-bow-bl {
+  display: none;
+}
+
+body.is-mobile .p3-center {
+  position: relative;
+  inset: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+body.is-mobile .p3-header {
+  position: relative;
+  left: auto;
+  right: auto;
+  top: auto;
+  font-size: clamp(30px, 8vw, 40px);
+}
+
+body.is-mobile .p3-kitten-wrap {
+  position: relative;
+  left: auto;
+  top: auto;
+  transform: none;
+  width: 215px;
+  height: 220px;
+}
+
+body.is-mobile .page-active .slide-up-enter {
+  animation: popFromBottom 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+body.is-mobile .p3-btn-row {
+  position: relative;
+  left: auto;
+  right: auto;
+  bottom: auto;
+  gap: 20px;
+}
+
+body.is-mobile .p3-pill {
+  min-width: 118px;
+  font-size: 24px;
+  padding: 9px 24px;
+}
+
+body.is-mobile .p3-wish-card {
+  position: relative;
+  left: auto;
+  right: auto;
+  top: auto;
+  width: 100%;
+  max-width: 360px;
+  padding: 20px 18px 18px;
+  order: 5;
+}
+
+body.is-mobile .p3-wish-left { transform: rotate(-1.5deg); }
+body.is-mobile .p3-wish-right { transform: rotate(1.5deg); }
+
+/* Mobile Page 4 */
+body.is-mobile .p4-garland-l { left: 4px; top: -6px; width: 82px; }
+body.is-mobile .p4-garland-r { right: 4px; top: -6px; width: 82px; }
+body.is-mobile .p4-streamer-bl,
+body.is-mobile .p4-star-1,
+body.is-mobile .p4-star-2,
+body.is-mobile .p4-bow-br {
+  display: none;
+}
+
+body.is-mobile .p4-header-group {
+  position: relative;
+  left: auto;
+  right: auto;
+  top: auto;
+  gap: 10px;
+}
+
+body.is-mobile .p4-header {
+  font-size: clamp(26px, 7.2vw, 38px);
+  text-align: center;
+}
+
+body.is-mobile .p4-cocktail,
+body.is-mobile .p4-kiss {
+  width: 40px;
+  height: 40px;
+}
+
+body.is-mobile .p4-gifts-row {
+  position: relative;
+  left: auto;
+  right: auto;
+  top: auto;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+}
+
+body.is-mobile .p4-gift-img {
+  width: 146px;
+  height: 132px;
+}
+
+body.is-mobile .p4-gift-label {
+  font-size: 28px;
+}
+
+/* Mobile Gift 1 */
+body.is-mobile .g1-gingham-behind,
+body.is-mobile .g1-streamer-bl,
+body.is-mobile .g1-sparkle-1,
+body.is-mobile .g1-sparkle-2 {
+  display: none;
+}
+
+body.is-mobile .g1-disco { right: 8px; top: 8px; width: 64px; }
+body.is-mobile .g1-xoxo-tag { position: relative; left: auto; top: auto; font-size: 18px; }
+
+body.is-mobile .g1-letter-wrap {
+  position: relative;
+  left: auto;
+  top: auto;
+  width: 100%;
+  max-width: 400px;
+  height: auto;
+  margin-top: 12px;
+}
+
+body.is-mobile .g1-parchment {
+  padding: 36px 22px 44px;
+}
+
+body.is-mobile .serif-letter-body {
+  font-size: 16.5px;
+  line-height: 1.44;
+}
+
+body.is-mobile .g1-note-dog {
+  right: -4px;
+  bottom: -14px;
+  width: 72px;
+}
+
+body.is-mobile .g1-polaroids {
+  position: relative;
+  left: auto;
+  top: auto;
+  width: 100%;
+  max-width: 390px;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  margin-top: 12px;
+}
+
+body.is-mobile .polaroid-item {
+  position: relative;
+  left: auto !important;
+  top: auto !important;
+  width: min(230px, 74vw);
+}
+
+body.is-mobile .g1-balloon-dog,
+body.is-mobile .g1-dog-br1,
+body.is-mobile .g1-dog-br2 {
+  display: none;
+}
+
+/* Mobile Gift 2 */
+body.is-mobile .gingham-ribbon-tl { width: 170px; height: 95px; left: -45px; top: -25px; }
+body.is-mobile .g2-gingham-br { width: 175px; height: 145px; right: -45px; bottom: -40px; }
+body.is-mobile .g2-garland-tr { width: 88px; right: 6px; top: -6px; }
+body.is-mobile .g2-star-1,
+body.is-mobile .g2-star-2,
+body.is-mobile .g2-bow-film,
+body.is-mobile .g2-flower-1,
+body.is-mobile .g2-flower-2,
+body.is-mobile .g2-streamer-br {
+  display: none;
+}
+
+body.is-mobile .g2-right {
+  position: relative;
+  left: auto;
+  top: auto;
+  width: 100%;
+}
+
+body.is-mobile .g2-header {
+  font-size: clamp(28px, 7.8vw, 40px);
+}
+
+body.is-mobile .g2-cat-flowers {
+  width: 225px;
+  height: 230px;
+  margin-top: 8px;
+}
+
+body.is-mobile .g2-film-wrap {
+  position: relative;
+  left: auto;
+  top: auto;
+  margin: 12px auto;
+}
+
+body.is-mobile .g2-film-strip {
+  transform: rotate(-4deg);
+  padding: 14px 20px;
+}
+
+body.is-mobile .g2-film-frame {
+  width: 185px;
+  height: 150px;
+}
+
+/* Mobile Gift 3 */
+body.is-mobile .g3-streamer-bl,
+body.is-mobile .g3-balloons-tr,
+body.is-mobile .g3-star-out-1,
+body.is-mobile .g3-star-out-2 {
+  display: none;
+}
+
+body.is-mobile .g3-notebook-wrap {
+  position: relative;
+  left: auto;
+  top: auto;
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+}
+
+body.is-mobile .g3-notebook {
+  grid-template-columns: 1fr;
+  gap: 14px;
+  padding: 12px;
+}
+
+body.is-mobile .g3-spiral-coil,
+body.is-mobile .g3-silver-clip {
+  display: none;
+}
+
+body.is-mobile .g3-page {
+  min-height: auto;
+  padding: 22px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  border-radius: 10px;
+}
+
+body.is-mobile .g3-top-photo,
+body.is-mobile .g3-curved-note,
+body.is-mobile .g3-circle-photo,
+body.is-mobile .g3-stamp,
+body.is-mobile .g3-bottom-caption,
+body.is-mobile .g3-right-message,
+body.is-mobile .g3-right-signoff {
+  position: relative;
+  left: auto;
+  right: auto;
+  top: auto;
+  bottom: auto;
+  width: auto;
+  max-width: 100%;
+  text-align: center;
+}
+
+body.is-mobile .g3-top-photo { width: 205px; }
+body.is-mobile .g3-circle-photo { width: 160px; height: 160px; }
+body.is-mobile .g3-bow { position: relative; left: auto; top: auto; width: 48px; }
+body.is-mobile .g3-stars-l { display: none; }
+body.is-mobile .g3-dog-bl { position: relative; left: auto; bottom: auto; width: 84px; }
+body.is-mobile .g3-star-tr { left: 14px; top: 12px; width: 34px; }
+body.is-mobile .g3-disco-tr { right: 12px; top: -2px; width: 56px; }
+body.is-mobile .g3-right-message { margin-top: 28px; font-size: 16.5px; }
+body.is-mobile .g3-raccoon-br { position: relative; right: auto; bottom: auto; width: 108px; align-self: flex-end; }

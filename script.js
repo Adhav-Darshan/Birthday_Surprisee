@@ -640,11 +640,20 @@ function renderRansomWord(container, text) {
    APP INITIALIZATION
    ========================================================================= */
 document.addEventListener("DOMContentLoaded", () => {
-  // 1. Scale 16:9 Stage proportionally to fit any screen size
+  // 1. Scale 16:9 Stage on desktop/landscape; switch to full-screen vertical layout on mobile
   const stageEl = document.getElementById("stage");
+  function isMobileViewport() {
+    return window.innerWidth <= 760 || (window.innerWidth <= 920 && window.innerHeight > window.innerWidth);
+  }
   function fitStage() {
-    const scale = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
-    stageEl.style.transform = `scale(${scale})`;
+    const mobile = isMobileViewport();
+    document.body.classList.toggle("is-mobile", mobile);
+    if (mobile) {
+      stageEl.style.transform = "none";
+    } else {
+      const scale = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+      stageEl.style.transform = `scale(${scale})`;
+    }
   }
   fitStage();
   window.addEventListener("resize", fitStage);
@@ -774,6 +783,9 @@ document.addEventListener("DOMContentLoaded", () => {
       p.classList.toggle("page-active", active);
       p.setAttribute("aria-hidden", String(!active));
     });
+    if (document.body.classList.contains("is-mobile")) {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
   }
 
   // Page 1 -> Page 2 + Ensure Music Plays
