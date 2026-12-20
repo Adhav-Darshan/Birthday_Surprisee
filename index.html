@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday My Girl — Scrapbook</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Lora:ital,wght@0,500;0,600;1,500;1,600&family=Nunito:wght@600;700;800&family=Oswald:wght@600;700&family=Patrick+Hand&family=Righteous&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Confetti CDN -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"
+    defer
+  ></script>
+
+  <link rel="stylesheet" href="styles.css?v=19" />
+  <script src="script.js?v=19" defer></script>
+</head>
+<body>
+  <!-- Hidden Background Audio (starts directly at 0:11) -->
+  <audio id="bg-music" autoplay loop preload="auto" src="assets/love-me-thoda-aur.mp3.mpeg#t=11"></audio>
+
+  <!-- Centered 16:9 Viewport Wrapper -->
+  <div id="viewport-wrapper" class="viewport-wrapper">
+    <main id="stage" class="stage-16x9">
+      <!-- =====================================================
+           PAGE 1: SCRAPBOOK COVER ("HAPPY BIRTHDAY MY GIRL")
+      ====================================================== -->
+      <section
+        id="page-1"
+        class="page page-active"
+        tabindex="0"
+        role="button"
+        aria-label="Scrapbook cover. Click anywhere to continue."
+      >
+        <!-- Corner gingham patches & curling streamers -->
+        <div class="gingham-patch gingham-tl-small" aria-hidden="true"></div>
+        <div class="gingham-patch gingham-br-cover" aria-hidden="true"></div>
+        <img class="cutout-sticker p1-streamer-bl float-tilt" src="assets/streamer-blue.png" alt="" data-fallback="streamer-blue" />
+        <img class="cutout-sticker p1-balloons-tr float-bob" src="assets/balloons-blue.png" alt="" data-fallback="balloons-blue" />
+
+        <!-- Left Side: Torn navy-blue paper backing + square photo + MY GIRL cutouts -->
+        <div class="p1-photo-cluster stagger-pop" style="--delay: 0.08s">
+          <div class="navy-torn-backing"></div>
+          <div class="p1-washi-tl" aria-hidden="true"></div>
+          <div class="p1-photo-frame">
+            <img id="p1-cover-photo" src="assets/WhatsApp Image 2026-12-18 at 1.52.39 PM.jpeg" alt="Birthday Girl" data-fallback="cover-girl" />
+          </div>
+          <img class="cutout-sticker p1-star-tl float-tilt" src="assets/star-blue.png" alt="" data-fallback="star-blue" />
+          <img class="cutout-sticker p1-star-bl star-twinkle" src="assets/star-orange.png" alt="" data-fallback="star-orange" />
+          <div id="p1-my-boy" class="ransom-row p1-my-boy" aria-label="MY GIRL"></div>
+          <div id="p1-bday-badge" class="ransom-row p1-bday-badge" aria-label="GIRL"></div>
+        </div>
+
+        <!-- Right Side: Silver garlands + HAPPY BIRTHDAY cutouts + Raccoon -->
+        <img
+          class="cutout-sticker p1-garland-left sway-garland"
+          src="assets/garland-silver.gif"
+          alt=""
+          data-fallback="garland-silver"
+        />
+        <img
+          class="cutout-sticker p1-garland-right sway-garland-alt"
+          src="assets/garland-silver.gif"
+          alt=""
+          data-fallback="garland-silver"
+        />
+
+        <div class="p1-title-block stagger-pop" style="--delay: 0.18s">
+          <img class="cutout-sticker p1-corner-star-orange star-twinkle" src="assets/star-orange.png" alt="" data-fallback="star-orange" />
+          <img class="cutout-sticker p1-corner-star-blue star-twinkle" src="assets/star-blue.png" alt="" data-fallback="star-blue" />
+          <div id="p1-happy-row" class="ransom-row p1-happy-row" aria-label="HAPPY"></div>
+          <div id="p1-birthday-row" class="ransom-row p1-birthday-row" aria-label="BIRTHDAY"></div>
+        </div>
+
+        <p id="p1-prompt" class="caveat-note p1-prompt stagger-fade" style="--delay: 0.42s">
+          Click anywhere to open
+        </p>
+
+        <img
+          class="cutout-sticker p1-raccoon stagger-pop float-bob"
+          style="--delay: 0.28s"
+          src="assets/raccoon-cover.gif"
+          alt="Cute raccoon wearing a party hat"
+          data-fallback="raccoon-cover"
+        />
+      </section>
+
+      <!-- =====================================================
+           PAGE 2: BLOW OUT THE CANDLES
+      ====================================================== -->
+      <section id="page-2" class="page" aria-hidden="true">
+        <div class="gingham-patch gingham-tl-small" aria-hidden="true"></div>
+        <div class="gingham-patch gingham-br-cover" aria-hidden="true"></div>
+
+        <button class="pill-btn back-prev-btn" type="button" data-prev="page-1">← Back</button>
+
+        <!-- Top Happy Birthday Bunting Garland -->
+        <img
+          class="cutout-sticker top-hb-garland sway-garland"
+          src="assets/bunting-hb.png"
+          alt=""
+          data-fallback="bunting-hb"
+        />
+
+        <img
+          class="cutout-sticker p2-garland-left sway-garland"
+          src="assets/garland-silver.gif"
+          alt=""
+          data-fallback="garland-blue-silver"
+        />
+        <img
+          class="cutout-sticker p2-garland-right sway-garland-alt"
+          src="assets/garland-silver.gif"
+          alt=""
+          data-fallback="garland-blue-silver"
+        />
+
+        <img class="cutout-sticker p2-balloons-l float-bob" src="assets/balloons-blue.png" alt="" data-fallback="balloons-blue" />
+        <img class="cutout-sticker p2-balloons-r float-bob-alt" src="assets/balloons-blue.png" alt="" data-fallback="balloons-blue" />
+        <img class="cutout-sticker p2-disco-l sway-garland" src="assets/disco-ball.gif" alt="" data-fallback="disco-ball" />
+        <img class="cutout-sticker p2-disco-r sway-garland-alt" src="assets/disco-ball.gif" alt="" data-fallback="disco-ball" />
+        <img class="cutout-sticker p2-streamer-l float-tilt" src="assets/streamer-blue.png" alt="" data-fallback="streamer-blue" />
+        <img class="cutout-sticker p2-streamer-r float-bob" src="assets/streamer-blue.png" alt="" data-fallback="streamer-blue" />
+        <img class="cutout-sticker p2-bow-l float-tilt" src="assets/blue-bow.png" alt="" data-fallback="blue-bow" />
+        <img class="cutout-sticker p2-bow-r float-tilt" src="assets/blue-bow.png" alt="" data-fallback="blue-bow" />
+        <img class="cutout-sticker p2-star-1 star-twinkle" src="assets/star-blue.png" alt="" data-fallback="star-blue" />
+        <img class="cutout-sticker p2-star-2 star-twinkle" src="assets/star-orange.png" alt="" data-fallback="star-orange" />
+        <img class="cutout-sticker p2-star-3 star-twinkle" src="assets/star-orange.png" alt="" data-fallback="star-orange" />
+        <img class="cutout-sticker p2-star-4 star-twinkle" src="assets/star-blue.png" alt="" data-fallback="star-blue" />
+
+        <h1 id="p2-header" class="blackletter-header p2-header stagger-pop" style="--delay: 0.1s">
+          Blow out the Candles !!!
+        </h1>
+
+        <!-- Birthday Wish right in the space above the cake -->
+        <p id="p2-top-wish" class="p2-top-wish stagger-fade" style="--delay: 0.15s">
+          Close your eyes and make a wish...
+        </p>
+
+        <!-- Flanking Party-Hat Dogs (6 total: 3 left, 3 right — pop in on click) -->
+        <div id="p2-dogs-group" class="p2-dogs-group" aria-hidden="true">
+          <img class="cutout-sticker p2-dog p2-dog-l1" src="assets/dog-left-1.gif" alt="" data-fallback="dog-1" />
+          <img class="cutout-sticker p2-dog p2-dog-l2" src="assets/dog-left-2.gif" alt="" data-fallback="dog-2" />
+          <img class="cutout-sticker p2-dog p2-dog-l3" src="assets/dog-left-1.gif" alt="" data-fallback="dog-3" />
+          <img class="cutout-sticker p2-dog p2-dog-r1" src="assets/dog-right-1.gif" alt="" data-fallback="dog-3" />
+          <img class="cutout-sticker p2-dog p2-dog-r2" src="assets/dog-right-2.gif" alt="" data-fallback="dog-2" />
+          <img class="cutout-sticker p2-dog p2-dog-r3" src="assets/dog-right-1.gif" alt="" data-fallback="dog-1" />
+        </div>
+
+        <!-- Centerpiece Cake with 9 Flickering Candles + Smoke Puffs -->
+        <button
+          id="p2-cake-btn"
+          class="p2-cake-btn stagger-pop"
+          style="--delay: 0.18s"
+          type="button"
+          aria-label="Click on the cake to blow out the candles"
+        >
+          <div id="p2-candles-overlay" class="p2-candles-overlay" aria-hidden="true"></div>
+          <img class="cutout-sticker p2-cake-img" src="assets/cake.png" alt="Birthday Cake" data-fallback="cake" />
+          <div id="p2-cake-banner" class="p2-cake-banner hidden" aria-hidden="true">Make a wish, my girl!</div>
+        </button>
+
+        <p id="p2-instruction" class="caveat-note p2-instruction stagger-fade" style="--delay: 0.26s">
+          Click on the cake
+        </p>
+
+        <button id="p2-next-btn" class="pill-btn p2-next-btn hidden" type="button">
+          Next →
+        </button>
+      </section>
+
+      <!-- =====================================================
+           PAGE 3: "ACCEPT YOUR GIFTS?" & PAGE 3B ("PLEASE TRY AGAIN")
+      ====================================================== -->
+      <section id="page-3" class="page" aria-hidden="true">
+        <div class="gingham-patch gingham-tl-small" aria-hidden="true"></div>
+        <div class="gingham-patch gingham-br-cover" aria-hidden="true"></div>
+
+        <button class="pill-btn back-prev-btn" type="button" data-prev="page-2">← Back</button>
+
+        <img
+          class="cutout-sticker top-hb-garland p3-bunting sway-garland"
+          src="assets/bunting-gingham.png"
+          alt=""
+          data-fallback="bunting-gingham"
+        />
+
+        <img
+          class="cutout-sticker p3-disco-left sway-garland"
+          src="assets/disco-ball.gif"
+          alt=""
+          data-fallback="disco-ball"
+        />
+        <img
+          class="cutout-sticker p3-disco-right sway-garland-alt"
+          src="assets/disco-ball.gif"
+          alt=""
+          data-fallback="disco-ball"
+        />
+
+        <img class="cutout-sticker p3-streamer-l float-tilt" src="assets/streamer-blue.png" alt="" data-fallback="streamer-blue" />
+        <img class="cutout-sticker p3-streamer-r float-bob" src="assets/streamer-blue.png" alt="" data-fallback="streamer-blue" />
+        <img class="cutout-sticker p3-star-l star-twinkle" src="assets/star-blue.png" alt="" data-fallback="star-blue" />
+        <img class="cutout-sticker p3-star-r star-twinkle" src="assets/star-orange.png" alt="" data-fallback="star-orange" />
+        <img class="cutout-sticker p3-bow-bl float-tilt" src="assets/blue-bow.png" alt="" data-fallback="blue-bow" />
+
+        <!-- Birthday Wish Notes flanking the kitten -->
+        <aside class="p3-wish-card p3-wish-left stagger-pop" style="--delay: 0.18s">
+          <div class="p3-wish-tape" aria-hidden="true"></div>
+          <p id="p3-wish-left-title" class="caveat-note p3-wish-title">Birthday Wish</p>
+          <p id="p3-wish-left-text" class="serif-letter-body p3-wish-body"></p>
+          <img class="cutout-sticker p3-wish-flower-l float-bob" src="assets/flower-blue.png" alt="" data-fallback="flower-blue" />
+        </aside>
+
+        <aside class="p3-wish-card p3-wish-right stagger-pop" style="--delay: 0.24s">
+          <div class="p3-wish-tape" aria-hidden="true"></div>
+          <p id="p3-wish-right-title" class="caveat-note p3-wish-title">Just for You</p>
+          <p id="p3-wish-right-text" class="serif-letter-body p3-wish-body"></p>
+          <img class="cutout-sticker p3-wish-heart-r heart-pulse" src="assets/pink-heart.png" alt="" data-fallback="pink-heart" />
+        </aside>
+
+        <!-- Default YES/NO State -->
+        <div id="p3-ask-state" class="p3-center">
+          <h1 id="p3-header" class="blackletter-header p3-header stagger-pop" style="--delay: 0.1s">
+            Accept your gifts?
+          </h1>
+          <div class="p3-kitten-wrap slide-up-enter">
+            <img
+              class="cutout-sticker p3-kitten-img float-tilt"
+              src="assets/cat-gift.gif"
+              alt="Cute ginger kitten holding a birthday gift and balloons"
+              data-fallback="cat-gift"
+            />
+          </div>
+          <div class="p3-btn-row stagger-pop" style="--delay: 0.25s">
+            <button id="p3-yes-btn" class="pill-btn p3-pill" type="button">YES</button>
+            <button id="p3-no-btn" class="pill-btn p3-pill" type="button">NO</button>
+          </div>
+        </div>
+
+        <!-- NO Branch (Page 3B): Please Try Again -->
+        <div id="p3-retry-state" class="p3-center hidden" aria-hidden="true">
+          <h1 id="p3-retry-header" class="blackletter-header p3-header">
+            Please try again
+          </h1>
+          <div class="p3-kitten-wrap">
+            <img
+              class="cutout-sticker p3-kitten-img float-tilt"
+              src="assets/cat-plead.gif"
+              alt="Cute pleading ginger kitten holding a birthday gift"
+              data-fallback="cat-plead"
+            />
+          </div>
+          <div class="p3-btn-row">
+            <button id="p3-okay-btn" class="pill-btn p3-pill" type="button">OKAY</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           PAGE 4: "YAY! CHOOSE YOUR GIFT" HUB
+      ====================================================== -->
+      <section id="page-4" class="page" aria-hidden="true">
+        <div class="gingham-patch gingham-tl-small" aria-hidden="true"></div>
+        <div class="gingham-patch gingham-br-cover" aria-hidden="true"></div>
+
+        <button class="pill-btn back-prev-btn" type="button" data-prev="page-3">← Back</button>
+
+        <img
+          class="cutout-sticker top-hb-garland sway-garland"
+          src="assets/bunting-hb.png"
+          alt=""
+          data-fallback="bunting-hb"
+        />
+        <img class="cutout-sticker p4-garland-l sway-garland" src="assets/garland-silver.gif" alt="" data-fallback="garland-silver" />
+        <img class="cutout-sticker p4-garland-r sway-garland-alt" src="assets/garland-silver.gif" alt="" data-fallback="garland-silver" />
+        <img class="cutout-sticker p4-streamer-bl float-tilt" src="assets/streamer-blue.png" alt="" data-fallback="streamer-blue" />
+        <img class="cutout-sticker p4-star-1 star-twinkle" src="assets/star-blue.png" alt="" data-fallback="star-blue" />
+        <img class="cutout-sticker p4-star-2 star-twinkle" src="assets/star-orange.png" alt="" data-fallback="star-orange" />
+        <img class="cutout-sticker p4-bow-br float-tilt" src="assets/blue-bow.png" alt="" data-fallback="blue-bow" />
+
+        <div class="p4-header-group stagger-pop" style="--delay: 0.08s">
+          <img
+            class="cutout-sticker p4-cocktail float-tilt"
+            src="assets/cocktail.png"
+            alt=""
+            data-fallback="cocktail"
+          />
+          <h1 id="p4-header" class="blackletter-header p4-header">
+            Yay! Choose your gift
+          </h1>
+          <img
+            class="cutout-sticker p4-kiss float-tilt"
+            src="assets/kiss-mark.png"
+            alt=""
+            data-fallback="kiss-mark"
+          />
+        </div>
+
+        <div class="p4-gifts-row">
+          <button class="p4-gift-btn stagger-pop" style="--delay: 0.14s" type="button" data-gift="1">
+            <img class="cutout-sticker p4-gift-img float-bob" src="assets/gift-envelope.png" alt="Gift 1 Envelope" data-fallback="gift-envelope" />
+            <span id="p4-label-1" class="caveat-note p4-gift-label">Gift 1</span>
+          </button>
+
+          <button class="p4-gift-btn stagger-pop" style="--delay: 0.22s" type="button" data-gift="2">
+            <img class="cutout-sticker p4-gift-img float-bob-alt" src="assets/gift-bouquet.png" alt="Gift 2 Bouquet" data-fallback="gift-bouquet" />
+            <span id="p4-label-2" class="caveat-note p4-gift-label">Gift 2</span>
+          </button>
+
+          <button class="p4-gift-btn stagger-pop" style="--delay: 0.3s" type="button" data-gift="3">
+            <img class="cutout-sticker p4-gift-img float-bob" src="assets/gift-boxes.png" alt="Gift 3 Gift Boxes" data-fallback="gift-boxes" />
+            <span id="p4-label-3" class="caveat-note p4-gift-label">Gift 3</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           GIFT 1 PAGE: TORN LETTER & POLAROID COLLAGE
+      ====================================================== -->
+      <section id="page-gift-1" class="page" aria-hidden="true">
+        <div class="gingham-patch gingham-tl-small" aria-hidden="true"></div>
+        <div class="gingham-patch gingham-br-cover" aria-hidden="true"></div>
+        <div class="gingham-patch g1-gingham-behind" aria-hidden="true"></div>
+
+        <img class="cutout-sticker g1-bunting-top sway-garland" src="assets/bunting-gingham.png" alt="" data-fallback="bunting-gingham" />
+        <img class="cutout-sticker g1-streamer-bl float-tilt" src="assets/streamer-blue.png" alt="" data-fallback="streamer-blue" />
+        <div class="g1-xoxo-tag float-tilt" aria-hidden="true">XOXO</div>
+
+        <button class="pill-btn back-to-gifts-btn" type="button">← Back to Gifts</button>
+
+        <!-- Left Side: Torn parchment note on blue binder clip -->
+        <div class="g1-letter-wrap stagger-pop" style="--delay: 0.1s">
+          <div class="g1-binder-clip" aria-hidden="true"></div>
+          <img class="cutout-sticker g1-bow float-tilt" src="assets/blue-bow.png" alt="" data-fallback="blue-bow" />
+          <div class="g1-parchment">
+            <h2 id="g1-letter-title" class="serif-letter-title"></h2>
+            <div id="g1-letter-body" class="serif-letter-body"></div>
+            <p id="g1-letter-signoff" class="serif-letter-signoff"></p>
+          </div>
+          <img
+            class="cutout-sticker g1-note-dog float-bob"
+            src="assets/dog-left-2.gif"
+            alt=""
+            data-fallback="dog-2"
+          />
+        </div>
+
+        <!-- Right Side: Two tilted Polaroids, disco ball, balloon dog, party-hat dogs, sparkles -->
+        <div id="g1-polaroids" class="g1-polaroids stagger-pop" style="--delay: 0.2s"></div>
+
+        <img class="cutout-sticker g1-disco sway-garland" src="assets/disco-ball.gif" alt="" data-fallback="disco-ball" />
+        <img class="cutout-sticker g1-balloon-dog float-tilt" src="assets/balloon-dog.png" alt="" data-fallback="balloon-dog" />
+        <img class="cutout-sticker g1-dog-br1 float-bob" src="assets/dog-right-1.gif" alt="" data-fallback="dog-1" />
+        <img class="cutout-sticker g1-dog-br2 float-bob-alt" src="assets/dog-right-2.gif" alt="" data-fallback="dog-3" />
+        <img class="cutout-sticker g1-sparkle-1 star-twinkle" src="assets/star-blue.png" alt="" data-fallback="star-blue" />
+        <img class="cutout-sticker g1-sparkle-2 star-twinkle" src="assets/star-blue.png" alt="" data-fallback="star-blue" />
+      </section>
+
+      <!-- =====================================================
+           GIFT 2 PAGE: "SOME FLOWERS FOR YOU!!"
+      ====================================================== -->
+      <section id="page-gift-2" class="page" aria-hidden="true">
+        <div class="gingham-ribbon-tl" aria-hidden="true"></div>
+        <div class="gingham-patch g2-gingham-br" aria-hidden="true"></div>
+
+        <button class="pill-btn back-to-gifts-btn" type="button">← Back to Gifts</button>
+
+        <img class="cutout-sticker g2-garland-tr sway-garland-alt" src="assets/garland-silver.gif" alt="" data-fallback="garland-silver" />
+        <img class="cutout-sticker g2-bow-film float-tilt" src="assets/blue-bow.png" alt="" data-fallback="blue-bow" />
+        <img class="cutout-sticker g2-flower-1 float-bob" src="assets/flower-blue.png" alt="" data-fallback="flower-blue" />
+        <img class="cutout-sticker g2-flower-2 float-bob-alt" src="assets/flower-blue.png" alt="" data-fallback="flower-blue" />
+        <img class="cutout-sticker g2-streamer-br float-tilt" src="assets/streamer-blue.png" alt="" data-fallback="streamer-blue" />
+        <img class="cutout-sticker g2-star-1 star-twinkle" src="assets/star-blue.png" alt="" data-fallback="star-blue" />
+        <img class="cutout-sticker g2-star-2 star-twinkle" src="assets/star-blue.png" alt="" data-fallback="star-blue" />
+
+        <!-- Left Side: Diagonal black film strip (-12deg) with sprocket holes -->
+        <div class="g2-film-wrap stagger-pop" style="--delay: 0.12s">
+          <div id="g2-film-strip" class="g2-film-strip"></div>
+        </div>
+
+        <!-- Right Side: Blackletter header + ginger kitten holding bouquet + pink heart -->
+        <div class="g2-right stagger-pop" style="--delay: 0.2s">
+          <h2 id="g2-header" class="blackletter-header g2-header">
+            Some flowers for you!!
+          </h2>
+          <img
+            class="cutout-sticker g2-cat-flowers float-bob"
+            src="assets/cat-flowers.gif"
+            alt="Ginger kitten holding a blue and white flower bouquet"
+            data-fallback="cat-flowers"
+          />
+          <img
+            class="cutout-sticker g2-pink-heart heart-pulse"
+            src="assets/pink-heart.png"
+            alt=""
+            data-fallback="pink-heart"
+          />
+        </div>
+      </section>
+
+      <!-- =====================================================
+           GIFT 3 PAGE: OPEN SPIRAL SCRAPBOOK SPREAD
+      ====================================================== -->
+      <section id="page-gift-3" class="page" aria-hidden="true">
+        <div class="gingham-patch gingham-tl-small" aria-hidden="true"></div>
+        <div class="gingham-patch gingham-br-cover" aria-hidden="true"></div>
+
+        <img class="cutout-sticker g3-bunting-top sway-garland" src="assets/bunting-hb.png" alt="" data-fallback="bunting-hb" />
+        <img class="cutout-sticker g3-streamer-bl float-tilt" src="assets/streamer-blue.png" alt="" data-fallback="streamer-blue" />
+        <img class="cutout-sticker g3-balloons-tr float-bob" src="assets/balloons-blue.png" alt="" data-fallback="balloons-blue" />
+        <img class="cutout-sticker g3-star-out-1 star-twinkle" src="assets/star-orange.png" alt="" data-fallback="star-orange" />
+        <img class="cutout-sticker g3-star-out-2 star-twinkle" src="assets/star-blue.png" alt="" data-fallback="star-blue" />
+
+        <button class="pill-btn back-to-gifts-btn" type="button">← Back to Gifts</button>
+
+        <div class="g3-notebook-wrap stagger-pop" style="--delay: 0.12s">
+          <div class="g3-silver-clip g3-clip-left" aria-hidden="true"></div>
+          <div class="g3-silver-clip g3-clip-right" aria-hidden="true"></div>
+
+          <div class="g3-notebook">
+            <div id="g3-spiral-coil" class="g3-spiral-coil" aria-hidden="true"></div>
+
+            <!-- Left Page -->
+            <div class="g3-page g3-page-left">
+              <div id="g3-top-photo" class="g3-top-photo"></div>
+              <p id="g3-curved-note" class="caveat-note g3-curved-note"></p>
+              <div id="g3-circle-photo" class="g3-circle-photo"></div>
+              <div id="g3-stamp" class="blackletter-header g3-stamp">Birthday Girl</div>
+              <img class="cutout-sticker g3-bow float-tilt" src="assets/blue-bow.png" alt="" data-fallback="blue-bow" />
+              <img class="cutout-sticker g3-stars-l star-twinkle" src="assets/star-blue.png" alt="" data-fallback="star-blue" />
+              <img class="cutout-sticker g3-dog-bl float-bob" src="assets/dog-left-1.gif" alt="" data-fallback="dog-1" />
+              <p id="g3-bottom-caption" class="caveat-note g3-bottom-caption"></p>
+            </div>
+
+            <!-- Right Page -->
+            <div class="g3-page g3-page-right">
+              <img class="cutout-sticker g3-star-tr star-twinkle" src="assets/star-blue.png" alt="" data-fallback="star-blue" />
+              <img class="cutout-sticker g3-disco-tr sway-garland" src="assets/disco-ball.gif" alt="" data-fallback="disco-ball" />
+              <div id="g3-right-message" class="serif-letter-body g3-right-message"></div>
+              <p id="g3-right-signoff" class="serif-letter-signoff g3-right-signoff"></p>
+              <img
+                class="cutout-sticker g3-raccoon-br float-tilt"
+                src="assets/raccoon-balloon.gif"
+                alt="Cute raccoon wearing a party hat holding balloons"
+                data-fallback="raccoon-balloon"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
